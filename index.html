@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">امیرعلی زارع | طراح وب و بازی‌ساز</title>
+<meta name="description" content="امیرعلی زارع - طراح وب و بازی‌ساز، اهل شیراز، ایران">
+<meta name="theme-color" content="#4F46E5">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="preload" href="dana_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="dana_bold.ttf" as="font" type="font/ttf" crossorigin>
+
+<style>
+/* ============ FONTS: DANA ============ */
+@font-face{font-family:'Dana';src:url('dana_thin.ttf') format('truetype');font-weight:100;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_extralight.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_demibold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_extrabold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap;}
+@font-face{font-family:'Dana';src:url('dana_black.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap;}
+
+/* ============ TOKENS ============ */
+:root{
+  --bg:#F3F5FA;
+  --surface:#FFFFFF;
+  --ink:#14151A;
+  --ink-soft:#5B5F6B;
+  --line:#E2E6F0;
+  --indigo:#4F46E5;
+  --indigo-soft:#EEF0FD;
+  --mint:#4F46E5;
+  --mint-soft:#EEF0FD;
+  --shadow: 0 20px 45px -25px rgba(20,21,26,0.35);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Dana', Tahoma, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+section{padding:96px 6vw;}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 6vw;
+  transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+}
+header.scrolled{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px -20px rgba(20,21,26,.4);
+  padding:14px 6vw;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:18px;color:var(--ink);
+}
+.logo .dot{
+  width:10px;height:10px;border-radius:3px;
+  background:linear-gradient(135deg,var(--indigo),var(--mint));
+  display:inline-block;
+}
+header.scrolled .logo, header.scrolled .nav-links a, header.scrolled .burger span{color:var(--ink);}
+.logo, .nav-links a{color:#fff;}
+.nav-right{display:flex;align-items:center;gap:22px;}
+.nav-links{display:flex;gap:36px;}
+.nav-links a{
+  font-weight:500;font-size:15px;position:relative;
+  padding:4px 0;color:#fff;
+  transition:color .3s;
+}
+header.scrolled .nav-links a{color:var(--ink-soft);}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;inset-inline-start:0;width:0;height:2px;
+  background:#c9cdfa;transition:width .3s ease, background .3s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:#c9cdfa;}
+header.scrolled .nav-links a::after{background:var(--indigo);}
+header.scrolled .nav-links a:hover{color:var(--indigo);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;z-index:200;}
+.burger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s;}
+header.scrolled .burger span{background:var(--ink);}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.active span:nth-child(2){opacity:0;}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ============ LANGUAGE SWITCHER ============ */
+.lang-switch{position:relative;}
+.lang-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 14px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.08);
+  color:#fff;font-weight:600;font-size:14px;
+  cursor:pointer;transition:.25s;
+  font-family:inherit;
+}
+.lang-btn:hover{background:rgba(255,255,255,.16);}
+header.scrolled .lang-btn{color:var(--ink);border-color:var(--line);background:var(--surface);}
+header.scrolled .lang-btn:hover{background:var(--bg);}
+.lang-btn i.fa-globe{font-size:14px;color:var(--mint);}
+.lang-caret{font-size:10px;transition:transform .25s ease;}
+.lang-switch.open .lang-caret{transform:rotate(180deg);}
+.lang-menu{
+  position:absolute;top:calc(100% + 12px);
+  inset-inline-end:0;
+  min-width:190px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:10px;
+  list-style:none;margin:0;
+  opacity:0;visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity .22s ease, transform .22s ease, visibility .22s;
+  z-index:300;
+}
+.lang-switch.open .lang-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.lang-menu-label{
+  font-size:12px;font-weight:700;color:var(--ink-soft);
+  padding:6px 12px 10px;letter-spacing:.3px;
+}
+.lang-menu li{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:10px;
+  font-size:14.5px;font-weight:600;color:var(--ink-soft);
+  cursor:pointer;transition:background .18s ease, color .18s ease;
+}
+.lang-menu li .flag{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);font-size:12px;color:var(--indigo);
+  flex-shrink:0;
+}
+.lang-menu li .lang-name{flex:1;}
+.lang-menu li .check{font-size:11px;color:var(--indigo);opacity:0;}
+.lang-menu li.active{color:var(--ink);background:var(--indigo-soft);}
+.lang-menu li.active .check{opacity:1;}
+.lang-menu li:hover{background:var(--bg);}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  min-height:560px;
+  overflow:hidden;
+  isolation:isolate;
+}
+@supports (height:100svh){
+  .hero{height:100svh;}
+}
+.hero-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 22%;
+  transform:scale(1.02);
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(20,21,28,.55) 0%, rgba(20,21,28,.72) 55%, rgba(20,21,28,.85) 100%),
+    linear-gradient(120deg, rgba(79,70,229,.35), rgba(18,179,166,.25));
+  z-index:1;
+}
+.hero-content{
+  position:relative;z-index:2;
+  height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:0 5vw;
+  color:#fff;
+  gap:10px;
+}
+.hero-eyebrow{
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:2px;
+  color:var(--mint);
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';width:26px;height:1px;background:rgba(18,179,166,.7);
+}
+.hero-name{
+  font-size:clamp(26px,4vw,40px);
+  font-weight:800;
+  margin:2px 0 6px;
+  line-height:1.25;
+}
+.hero-name span{
+  background:linear-gradient(90deg,#fff,#c8ccff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.chips{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;
+}
+.chip{
+  font-size:14px;font-weight:600;
+  padding:7px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(6px);
+  display:flex;align-items:center;gap:8px;
+}
+.chip i{font-size:13px;color:var(--mint);}
+.chip:nth-child(2) i{color:#c8ccff;}
+
+.dialogue-box{
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 22px;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 0 0 4px rgba(255,255,255,.04) inset;
+}
+.dialogue-box i{color:var(--mint);font-size:16px;}
+#dynamic-text{
+  font-size:clamp(18px,3vw,30px);
+  font-weight:500;
+  min-height:1.4em;
+  white-space:nowrap;
+}
+.cursor{
+  display:inline-block;
+  width:2px;height:0.9em;
+  background:#fff;
+  margin-inline-start:3px;
+  vertical-align:-2px;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+
+/* ============ SECTION DIVIDER ============ */
+.divider{
+  position:relative;height:70px;background:var(--bg);
+  margin-top:-1px;
+}
+.divider svg{position:absolute;top:-1px;left:0;width:100%;height:70px;}
+
+/* ============ ABOUT ============ */
+.about{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:70px;
+  align-items:center;
+  max-width:1180px;margin:0 auto;
+}
+.eyebrow-label{
+  font-size:14px;font-weight:700;color:var(--indigo);
+  letter-spacing:1px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow-label::before{content:'';width:20px;height:2px;background:var(--indigo);display:inline-block;}
+h2.section-title{
+  font-size:clamp(26px,3vw,36px);
+  font-weight:800;
+  margin:0 0 20px;
+  line-height:1.4;
+}
+.about p{
+  font-size:17px;line-height:2;color:var(--ink-soft);font-weight:400;
+  margin:0 0 16px;
+}
+.about-stats{
+  display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;
+}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--ink);}
+.stat span{font-size:13px;color:var(--ink-soft);font-weight:500;}
+
+.about-visual{
+  position:relative;
+  aspect-ratio:1/1;
+  border-radius:24px;
+  background:linear-gradient(160deg,var(--indigo-soft),var(--mint-soft));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.pixel-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(79,70,229,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,70,229,.08) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.badge-pair{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:22px;
+}
+.badge-circle{
+  width:clamp(76px,9vw,108px);height:clamp(76px,9vw,108px);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(28px,3.4vw,40px);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.badge-circle.a{color:var(--indigo);}
+.badge-circle.b{color:var(--mint);}
+.badge-link{
+  width:34px;height:2px;background:var(--line);position:relative;
+}
+.badge-link::before{
+  content:'';position:absolute;inset:0;margin:auto;
+  width:6px;height:6px;border-radius:50%;background:var(--surface);border:2px solid var(--indigo);
+}
+.controller-dot{
+  position:absolute;bottom:26px;right:26px;
+  background:var(--surface);
+  border-radius:14px;padding:10px 16px;
+  box-shadow:var(--shadow);
+  font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.controller-dot i{color:var(--mint);font-size:12px;}
+
+/* ============ SKILLS ============ */
+.skills-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+.skills-head p{color:var(--ink-soft);font-size:16px;line-height:1.9;}
+.skills-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  max-width:1100px;margin:0 auto;
+}
+.skill-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:38px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.skill-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent;}
+.skill-card .glow{
+  position:absolute;top:-60px;left:-60px;width:160px;height:160px;
+  border-radius:50%;filter:blur(50px);opacity:.5;z-index:0;
+}
+.skill-card:nth-child(1) .glow{background:var(--indigo);}
+.skill-card:nth-child(2) .glow{background:var(--mint);}
+.skill-icon{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:22px;position:relative;z-index:1;
+}
+.skill-card:nth-child(1) .skill-icon{background:var(--indigo-soft);color:var(--indigo);}
+.skill-card:nth-child(2) .skill-icon{background:var(--mint-soft);color:var(--mint);}
+.skill-card h3{font-size:22px;font-weight:800;margin:0 0 10px;position:relative;z-index:1;}
+.skill-card p{color:var(--ink-soft);font-size:15px;line-height:1.9;margin:0 0 20px;position:relative;z-index:1;}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;}
+.tag{
+  font-size:13px;font-weight:600;padding:6px 14px;border-radius:8px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);
+}
+
+/* ============ PORTFOLIO ============ */
+.portfolio-head{text-align:center;max-width:640px;margin:0 auto 60px;}
+.portfolio-head p{color:var(--ink-soft);font-size:16px;line-height:1.9;}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:36px 28px;
+  max-width:860px;margin:0 auto;
+}
+.project-card{position:relative;}
+.project-inner{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  transform-origin:center 30%;
+  transition:transform .35s cubic-bezier(.22,.8,.36,1), box-shadow .35s ease;
+  will-change:transform;
+}
+.project-card:hover .project-inner{
+  transform:scale(1.05) translateY(-4px);
+  box-shadow:0 30px 55px -20px rgba(20,21,26,.4);
+  z-index:5;
+}
+.project-media{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#0b0c10;
+  cursor:pointer;
+}
+.project-thumb{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:rgba(255,255,255,.9);
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+  transition:opacity .3s ease;
+}
+.project-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(10,10,16,.65) 100%);
+  opacity:0;transition:opacity .35s ease;
+}
+.project-card:hover .project-thumb::after{opacity:1;}
+.project-kind{
+  position:absolute;top:12px;inset-inline-start:12px;
+  font-size:11px;font-weight:700;color:#fff;
+  background:rgba(20,21,26,.55);
+  border:1px solid rgba(255,255,255,.3);
+  padding:4px 10px;border-radius:999px;
+  backdrop-filter:blur(4px);
+  z-index:2;
+}
+
+/* ---- Custom video player (replaces default browser controls) ---- */
+.play-btn{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(6px);
+  border:1.5px solid rgba(255,255,255,.55);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:17px;cursor:pointer;
+  transition:transform .3s ease, background .3s ease;
+  z-index:2;
+}
+.play-btn i{margin-left:3px;}
+.project-card:hover .play-btn{transform:translate(-50%,-50%) scale(1.08);background:rgba(255,255,255,.3);}
+.project-media.playing .play-btn{display:none;}
+.video-player{
+  position:absolute;inset:0;z-index:3;
+  opacity:0;visibility:hidden;
+  transition:opacity .3s ease, visibility .3s;
+  background:#000;
+}
+.project-media.playing .video-player{opacity:1;visibility:visible;}
+.project-media.playing .project-thumb{opacity:0;}
+.video-el{width:100%;height:100%;object-fit:cover;display:block;background:#000;}
+.vc-close{
+  position:absolute;top:8px;inset-inline-end:8px;z-index:4;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(0,0,0,.5);color:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;
+  opacity:0;transition:opacity .25s ease, background .2s ease;
+}
+.project-media.playing .vc-close{opacity:1;}
+.vc-close:hover{background:rgba(0,0,0,.8);}
+.video-controls{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px;
+  background:linear-gradient(180deg,transparent,rgba(10,10,16,.85) 65%);
+  opacity:0;transition:opacity .25s ease;
+}
+.project-media.playing .video-controls,
+.video-player:hover .video-controls,
+.video-player:focus-within .video-controls{opacity:1;}
+.vc-btn{
+  background:none;border:none;color:#fff;font-size:13px;cursor:pointer;
+  padding:4px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:color .2s ease;
+}
+.vc-btn:hover{color:var(--indigo);}
+.vc-time{color:#fff;font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;}
+.vc-progress{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:99px;position:relative;cursor:pointer;}
+.vc-progress-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--indigo);border-radius:99px;pointer-events:none;}
+.vc-progress-handle{
+  position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;
+  transform:translate(-50%,-50%);left:0%;box-shadow:0 0 0 2px var(--indigo);
+  pointer-events:none;
+}
+.vc-quality{position:relative;flex-shrink:0;}
+.vc-quality-menu{
+  position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;
+  background:rgba(18,19,24,.96);border-radius:10px;padding:6px;min-width:96px;
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  list-style:none;margin:0;z-index:5;
+}
+.vc-quality.open .vc-quality-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.vc-quality-menu li{padding:7px 10px;border-radius:6px;font-size:11.5px;color:#dfe1ee;cursor:pointer;white-space:nowrap;}
+.vc-quality-menu li:hover{background:rgba(255,255,255,.08);}
+.vc-quality-menu li.active{color:#a9b0ff;font-weight:700;}
+.project-info{
+  padding:0 20px;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .38s ease, opacity .3s ease, padding .38s ease;
+}
+.project-card:hover .project-info{
+  max-height:180px;
+  opacity:1;
+  padding:16px 20px 20px;
+}
+.project-info h4{margin:0 0 6px;font-size:16px;font-weight:800;}
+.project-info p{margin:0 0 12px;font-size:13.5px;line-height:1.8;color:var(--ink-soft);}
+.project-view{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;color:var(--indigo);
+}
+.project-view i{font-size:11px;}
+
+/* ============ CONTACT ============ */
+.contact{
+  background:var(--ink);
+  border-radius:32px;
+  max-width:1100px;margin:0 auto;
+  padding:70px 6vw;
+  text-align:center;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 20% 0%, rgba(79,70,229,.35), transparent),
+             radial-gradient(600px 300px at 80% 100%, rgba(18,179,166,.3), transparent);
+}
+.contact *{position:relative;z-index:1;}
+.contact h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:0 0 14px;}
+.contact p{color:#c7c9d6;font-size:16px;margin:0 0 32px;}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.contact-links a{
+  padding:12px 26px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  font-weight:600;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.3s;
+}
+.contact-links a.primary{background:linear-gradient(90deg,var(--indigo),var(--mint));border:none;}
+.contact-links a:hover{transform:translateY(-3px);}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  margin-top:60px;
+}
+.footer-inner{
+  max-width:1180px;margin:0 auto;
+  padding:56px 6vw 30px;
+  display:grid;
+  grid-template-columns:1.3fr .8fr .8fr;
+  gap:40px;
+}
+.footer-brand .logo{margin-bottom:14px;}
+.footer-brand p{color:var(--ink-soft);font-size:14px;line-height:1.9;max-width:340px;margin:0;}
+.footer-col h5{font-size:14px;font-weight:800;margin:0 0 16px;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col a{color:var(--ink-soft);font-size:14px;transition:color .25s;}
+.footer-col a:hover{color:var(--indigo);}
+.footer-social{display:flex;gap:10px;margin-top:16px;}
+.footer-social a{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);
+  transition:.25s;
+}
+.footer-social a:hover{color:#fff;background:var(--indigo);border-color:var(--indigo);}
+.footer-bottom{
+  border-top:1px solid var(--line);
+  padding:20px 6vw;
+  max-width:1180px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:13px;color:var(--ink-soft);
+}
+.footer-bottom i{color:#e0455f;font-size:12px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .about{grid-template-columns:1fr;}
+  .about-visual{max-width:360px;margin:0 auto;order:-1;}
+  .skills-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1 / -1;}
+}
+@media (max-width:720px){
+  .nav-links{
+    position:fixed;
+    top:0;inset-inline:0;
+    width:100%;
+    max-height:0;
+    background:var(--surface);
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:flex-end;
+    text-align:right;
+    padding:0 6vw;
+    gap:0;
+    overflow:hidden;
+    transform:none;
+    transition:max-height .4s ease, box-shadow .3s ease;
+    box-shadow:none;
+    z-index:150;
+  }
+  html[dir="ltr"] .nav-links{align-items:flex-start;text-align:left;}
+  .nav-links.open{max-height:420px;box-shadow:0 24px 45px -20px rgba(20,21,26,.3);padding:14px 6vw 20px;}
+  .nav-links a{
+    color:var(--ink-soft);font-size:17px;width:100%;
+    padding:14px 2px;border-bottom:1px solid var(--line);
+  }
+  .nav-links a:last-child{border-bottom:none;}
+  .nav-links a:hover{color:var(--indigo);}
+  .nav-links a::after{background:var(--indigo);}
+  .burger{display:flex;}
+  .lang-btn{padding:8px 12px;font-size:13px;}
+  .lang-btn .lang-btn-text{display:none;}
+  section{padding:70px 6vw;}
+  #dynamic-text{white-space:normal;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .project-card:hover .project-inner{transform:scale(1.04) translateY(-2px);}
+}
+@media (max-width:480px){
+  .dialogue-box{padding:8px 14px;}
+  .chips{gap:8px;}
+  .chip{font-size:12px;padding:6px 14px;}
+  .footer-inner{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .cursor{animation:none;}
+  .skill-card, header, .nav-links, .project-inner, .lang-menu{transition:none;}
+}
+
+/* LTR (English) tweaks */
+html[dir="ltr"] .hero-eyebrow{letter-spacing:1px;}
+html[dir="ltr"] .about p{line-height:1.85;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo"><span class="dot"></span> <span data-i18n="logo_text">امیرعلی زارع</span></div>
+
+  <div class="nav-right">
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-i18n="nav_home">خانه</a>
+      <a href="#about" data-i18n="nav_about">درباره من</a>
+      <a href="#skills" data-i18n="nav_skills">مهارت‌ها</a>
+      <a href="#portfolio" data-i18n="nav_portfolio">نمونه‌کارها</a>
+      <a href="#contact" data-i18n="nav_contact">تماس</a>
+    </nav>
+
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <i class="fa-solid fa-globe"></i>
+        <span class="lang-btn-text" id="langCurrent">فارسی</span>
+        <i class="fa-solid fa-chevron-down lang-caret"></i>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="listbox">
+        <div class="lang-menu-label" data-i18n="lang_menu_label">انتخاب زبان</div>
+        <li role="option" data-lang="fa" class="active">
+          <span class="flag">FA</span>
+          <span class="lang-name">فارسی</span>
+          <i class="fa-solid fa-check check"></i>
+        </li>
+        <li role="option" data-lang="en">
+          <span class="flag">EN</span>
+          <span class="lang-name">English</span>
+          <i class="fa-solid fa-check check"></i>
+        </li>
+      </ul>
+    </div>
+
+    <button class="burger" id="burgerBtn" aria-label="باز کردن منو">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <img class="hero-img" src="https://uploadkon.ir/uploads/f03c22_261787407333183.png" alt="امیرعلی زارع" fetchpriority="high" decoding="async">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero_eyebrow">خوش آمدید</div>
+    <h1 class="hero-name" data-i18n-html="hero_name">من <span>امیرعلی زارع</span> هستم</h1>
+    <div class="chips">
+      <div class="chip"><i class="fa-solid fa-laptop-code"></i> <span data-i18n="chip_web">طراح وب</span></div>
+      <div class="chip"><i class="fa-solid fa-gamepad"></i> <span data-i18n="chip_game">بازی‌ساز</span></div>
+    </div>
+    <div class="dialogue-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <span id="dynamic-text"></span><span class="cursor"></span>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,70 L0,70 Z" fill="#F3F5FA"></path></svg>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <div class="eyebrow-label" data-i18n="about_eyebrow">درباره من</div>
+    <h2 class="section-title" data-i18n="about_title">جایی که طراحی و بازی به هم می‌رسند</h2>
+    <p data-i18n="about_p1">من امیرعلی زارع هستم، در ایران، شیراز زندگی می‌کنم و کارم را در دو دنیای طراحی وب و بازی‌سازی دنبال می‌کنم. برایم مهم است هر پروژه هم زیبا دیده شود و هم تجربه‌ای دلنشین برای کاربر بسازد.</p>
+    <p data-i18n="about_p2">از طراحی رابط کاربری وب‌سایت‌ها تا ساخت مکانیک و فضای بازی‌ها، تلاش می‌کنم جزئیات را جدی بگیرم و نتیجه‌ای متفاوت و حرفه‌ای تحویل بدهم.</p>
+    <div class="about-stats">
+      <div class="stat"><b data-i18n="stat1_b">وب</b><span data-i18n="stat1_span">طراحی سایت</span></div>
+      <div class="stat"><b data-i18n="stat2_b">گیم</b><span data-i18n="stat2_span">بازی‌سازی</span></div>
+      <div class="stat"><b data-i18n="stat3_b">شیراز</b><span data-i18n="stat3_span">ایران</span></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="pixel-grid"></div>
+    <div class="badge-pair">
+      <div class="badge-circle a"><i class="fa-solid fa-code"></i></div>
+      <div class="badge-link"></div>
+      <div class="badge-circle b"><i class="fa-solid fa-gamepad"></i></div>
+    </div>
+    <div class="controller-dot"><i class="fa-solid fa-circle"></i> <span data-i18n="controller_text">در حال ساخت چیزهای تازه</span></div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="skills-head">
+    <div class="eyebrow-label" style="justify-content:center;" data-i18n="skills_eyebrow">مهارت‌ها</div>
+    <h2 class="section-title" data-i18n="skills_title">دو تخصص، یک نگاه</h2>
+    <p data-i18n="skills_sub">ترکیبی از طراحی وب و بازی‌سازی که به هم دیدگاه تازه‌ای می‌دهند.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="glow"></div>
+      <div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div>
+      <h3 data-i18n="skill1_title">طراحی وب</h3>
+      <p data-i18n="skill1_desc">طراحی و ساخت وب‌سایت‌های مدرن، سریع و کاملا ریسپانسیو با تمرکز بر تجربه‌ی کاربری.</p>
+      <div class="tag-list">
+        <span class="tag" data-i18n="skill1_tag1">HTML / CSS / JS</span>
+        <span class="tag" data-i18n="skill1_tag2">طراحی رابط کاربری</span>
+        <span class="tag" data-i18n="skill1_tag3">ریسپانسیو دیزاین</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="glow"></div>
+      <div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div>
+      <h3 data-i18n="skill2_title">بازی‌سازی</h3>
+      <p data-i18n="skill2_desc">طراحی گیم‌پلی و ساخت بازی‌هایی با حس و حال خاص، از ایده تا اجرا.</p>
+      <div class="tag-list">
+        <span class="tag" data-i18n="skill2_tag1">طراحی گیم‌پلی</span>
+        <span class="tag" data-i18n="skill2_tag2">دنیای بازی</span>
+        <span class="tag" data-i18n="skill2_tag3">روایت تعاملی</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-head">
+    <div class="eyebrow-label" style="justify-content:center;" data-i18n="portfolio_eyebrow">نمونه‌کارها</div>
+    <h2 class="section-title" data-i18n="portfolio_title">چند کار اخیر</h2>
+    <p data-i18n="portfolio_sub">روی هر کارت هاور کن تا جزئیات پروژه رو ببینی.</p>
+  </div>
+  <div class="portfolio-grid">
+
+    <!-- نمونه‌کار ۱: پنل مدیریت برند عرفان موبایل -->
+    <div class="project-card">
+      <div class="project-inner">
+        <!--
+          لینک ویدیوی معرفی رو خودت اینجا اضافه کن:
+          data-video-src="URL_ویدیوی_اصلی"
+          اختیاری برای چند کیفیت: data-video-src-1080 / data-video-src-720 / data-video-src-480
+        -->
+        <div class="project-media" data-video-src="" data-video-src-1080="" data-video-src-720="" data-video-src-480="">
+          <div class="project-thumb" style="background-image:url('https://uploadkon.ir/uploads/bd3122_261787410553901[1].png');">
+            <span class="project-kind" data-i18n="kind_panel">پنل مدیریت</span>
+          </div>
+          <button class="play-btn" type="button" aria-label="پخش ویدیو"><i class="fa-solid fa-play"></i></button>
+          <div class="video-player">
+            <video class="video-el" playsinline preload="none"></video>
+            <button class="vc-close" type="button" aria-label="بستن ویدیو"><i class="fa-solid fa-xmark"></i></button>
+            <div class="video-controls" dir="ltr">
+              <button class="vc-btn vc-play" type="button" aria-label="پخش/توقف"><i class="fa-solid fa-play"></i></button>
+              <span class="vc-time">0:00 / 0:00</span>
+              <div class="vc-progress"><div class="vc-progress-fill"></div><div class="vc-progress-handle"></div></div>
+              <button class="vc-btn vc-mute" type="button" aria-label="صدا"><i class="fa-solid fa-volume-high"></i></button>
+              <div class="vc-quality">
+                <button class="vc-btn vc-quality-btn" type="button" aria-label="کیفیت"><i class="fa-solid fa-gear"></i></button>
+                <ul class="vc-quality-menu"></ul>
+              </div>
+              <button class="vc-btn vc-fullscreen" type="button" aria-label="تمام‌صفحه"><i class="fa-solid fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h4 data-i18n="project1_title">پنل مدیریت برند عرفان موبایل</h4>
+          <p data-i18n="project1_desc">طراحی و پیاده‌سازی پنل مدیریت برای برند عرفان موبایل، با تمرکز بر خوانایی داده و سرعت انجام کارها.</p>
+          <span class="project-view"><span data-i18n="project_view">مشاهده جزئیات</span> <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- نمونه‌کار ۲: سایت آموزشی ویدیوچی -->
+    <div class="project-card">
+      <div class="project-inner">
+        <!--
+          لینک ویدیوی معرفی رو خودت اینجا اضافه کن:
+          data-video-src="URL_ویدیوی_اصلی"
+          اختیاری برای چند کیفیت: data-video-src-1080 / data-video-src-720 / data-video-src-480
+        -->
+        <div class="project-media" data-video-src="https://persian26.cdn.asset.aparat.com/aparat-video/cdc76b2f42b2d78e65aecd0680cbf56372865405-144p.mp4?wmsAuthSign=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjNiMzczMTNlMDZkZTBkMjM2ZjE4YjQwYTMxMjUwZDJmIiwiZXhwIjoxNzg3NTE0MDI1LCJpc3MiOiJTYWJhIElkZWEgR1NJRyJ9.rv5Dm7lkkVv9HoasFagkXcLGuDvVd6fFsXj94eIs28s" data-video-src-1080="" data-video-src-720="" data-video-src-480="">
+          <div class="project-thumb" style="background-image:url('https://uploadkon.ir/uploads/a34722_261787407294430.png');">
+            <span class="project-kind" data-i18n="kind_edu">آموزشی</span>
+          </div>
+          <button class="play-btn" type="button" aria-label="پخش ویدیو"><i class="fa-solid fa-play"></i></button>
+          <div class="video-player">
+            <video class="video-el" playsinline preload="none"></video>
+            <button class="vc-close" type="button" aria-label="بستن ویدیو"><i class="fa-solid fa-xmark"></i></button>
+            <div class="video-controls" dir="ltr">
+              <button class="vc-btn vc-play" type="button" aria-label="پخش/توقف"><i class="fa-solid fa-play"></i></button>
+              <span class="vc-time">0:00 / 0:00</span>
+              <div class="vc-progress"><div class="vc-progress-fill"></div><div class="vc-progress-handle"></div></div>
+              <button class="vc-btn vc-mute" type="button" aria-label="صدا"><i class="fa-solid fa-volume-high"></i></button>
+              <div class="vc-quality">
+                <button class="vc-btn vc-quality-btn" type="button" aria-label="کیفیت"><i class="fa-solid fa-gear"></i></button>
+                <ul class="vc-quality-menu"></ul>
+              </div>
+              <button class="vc-btn vc-fullscreen" type="button" aria-label="تمام‌صفحه"><i class="fa-solid fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h4 data-i18n="project2_title">سایت آموزشی ویدیوچی</h4>
+          <p data-i18n="project2_desc">طراحی و توسعه‌ی وب‌سایت آموزشی ویدیوچی برای پخش و مدیریت دوره‌های آموزشی.</p>
+          <span class="project-view"><span data-i18n="project_view">مشاهده جزئیات</span> <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2 data-i18n="contact_title">بیایید یک چیز خفن بسازیم</h2>
+    <p data-i18n="contact_p">برای همکاری روی پروژه‌ی بعدیت، وب‌سایت یا بازی، در تماس باش.</p>
+    <div class="contact-links">
+      <a href="https://youtube.com/amirazr_dev"><i class="fa-brands fa-youtube"></i> <span data-i18n="contact_btn_yt">یوتیوب</span></a>
+      <a href="https://www.instagram.com/amirazr_dev?igsi=amw0Y3ZidmlmN2Ex"><i class="fa-brands fa-instagram"></i> <span data-i18n="contact_btn_insta">اینستاگرام</span></a>
+      <a href="https://t.me/@amirazr_dev"><i class="fa-brands fa-telegram"></i> <span data-i18n="contact_btn_tg">تلگرام</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="dot"></span> <span data-i18n="logo_text">امیرعلی زارع</span></div>
+      <p data-i18n="footer_brand_p">طراح وب و بازی‌ساز، اهل شیراز، ایران. کارهایی می‌سازم که هم خوب دیده بشن، هم خوب کار کنن.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/amirazr_dev?igsi=amw0Y3ZidmlmN2Ex" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://t.me/@amirazr_dev" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://amiralizare530-arch.github.io/amirazr" aria-label="گیت‌هاب"><i class="fa-brands fa-github"></i></a>
+        <a href="https://youtube.com/amirazr_dev" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer_quicklinks_h">دسترسی سریع</h5>
+      <ul>
+        <li><a href="#home" data-i18n="nav_home">خانه</a></li>
+        <li><a href="#about" data-i18n="nav_about">درباره من</a></li>
+        <li><a href="#skills" data-i18n="nav_skills">مهارت‌ها</a></li>
+        <li><a href="#portfolio" data-i18n="nav_portfolio">نمونه‌کارها</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer_contact_h">تماس</h5>
+      <ul>
+        <li><a href="#contact" data-i18n="contact_btn_message">ارسال پیام</a></li>
+        <li><a href="#" data-i18n="contact_btn_insta">اینستاگرام</a></li>
+        <li><a href="#" data-i18n="contact_btn_tg">تلگرام</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer_copyright">تمامی حقوق نزد امیرعلی زارع محفوظ است.</span>
+    <span><span data-i18n="footer_madewith_pre">ساخته شده توسط امیرعلی زارع</span>
+  </div>
+</footer>
+
+<script>
+/* ================= i18n dictionary ================= */
+const translations = {
+  fa: {
+    page_title: "امیرعلی زارع | طراح وب و بازی‌ساز",
+    logo_text: "امیرعلی زارع",
+    nav_home: "خانه", nav_about: "درباره من", nav_skills: "مهارت‌ها",
+    nav_portfolio: "نمونه‌کارها", nav_contact: "تماس",
+    lang_menu_label: "انتخاب زبان",
+    hero_eyebrow: "خوش آمدید",
+    hero_name: 'من <span>امیرعلی زارع</span> هستم',
+    chip_web: "طراح وب", chip_game: "بازی‌ساز",
+    about_eyebrow: "درباره من",
+    about_title: "جایی که طراحی و بازی به هم می‌رسند",
+    about_p1: "من امیرعلی زارع هستم، در ایران، شیراز زندگی می‌کنم و کارم را در دو دنیای طراحی وب و بازی‌سازی دنبال می‌کنم. برایم مهم است هر پروژه هم زیبا دیده شود و هم تجربه‌ای دلنشین برای کاربر بسازد.",
+    about_p2: "از طراحی رابط کاربری وب‌سایت‌ها تا ساخت مکانیک و فضای بازی‌ها، تلاش می‌کنم جزئیات را جدی بگیرم و نتیجه‌ای متفاوت و حرفه‌ای تحویل بدهم.",
+    stat1_b: "وب", stat1_span: "طراحی سایت",
+    stat2_b: "گیم", stat2_span: "بازی‌سازی",
+    stat3_b: "شیراز", stat3_span: "ایران",
+    controller_text: "در حال ساخت چیزهای تازه",
+    skills_eyebrow: "مهارت‌ها",
+    skills_title: "دو تخصص، یک نگاه",
+    skills_sub: "ترکیبی از طراحی وب و بازی‌سازی که به هم دیدگاه تازه‌ای می‌دهند.",
+    skill1_title: "طراحی وب",
+    skill1_desc: "طراحی و ساخت وب‌سایت‌های مدرن، سریع و کاملا ریسپانسیو با تمرکز بر تجربه‌ی کاربری.",
+    skill1_tag1: "HTML / CSS / JS", skill1_tag2: "طراحی رابط کاربری", skill1_tag3: "ریسپانسیو دیزاین",
+    skill2_title: "بازی‌سازی",
+    skill2_desc: "طراحی گیم‌پلی و ساخت بازی‌هایی با حس و حال خاص، از ایده تا اجرا.",
+    skill2_tag1: "طراحی گیم‌پلی", skill2_tag2: "دنیای بازی", skill2_tag3: "روایت تعاملی",
+    portfolio_eyebrow: "نمونه‌کارها",
+    portfolio_title: "چند کار اخیر",
+    portfolio_sub: "روی هر کارت کلیک کن تا ویدیوی معرفی پروژه پخش بشه.",
+    kind_panel: "پنل مدیریت", kind_edu: "آموزشی",
+    project1_title: "پنل مدیریت برند عرفان موبایل",
+    project1_desc: "طراحی و پیاده‌سازی پنل مدیریت برای برند عرفان موبایل، با تمرکز بر خوانایی داده و سرعت انجام کارها.",
+    project2_title: "سایت آموزشی ویدیوچی",
+    project2_desc: "طراحی و توسعه‌ی وب‌سایت آموزشی ویدیوچی برای پخش و مدیریت دوره‌های آموزشی.",
+    project_view: "مشاهده جزئیات",
+    quality_auto: "خودکار",
+    contact_title: "بیایید یک چیز خفن بسازیم",
+    contact_p: "برای همکاری روی پروژه‌ی بعدیت، وب‌سایت یا بازی، در تماس باش.",
+    contact_btn_message: "ارسال پیام", contact_btn_insta: "اینستاگرام", contact_btn_tg: "تلگرام",
+    footer_brand_p: "طراح وب و بازی‌ساز، اهل شیراز، ایران. کارهایی می‌سازم که هم خوب دیده بشن، هم خوب کار کنن.",
+    footer_quicklinks_h: "دسترسی سریع", footer_contact_h: "تماس",
+  },
+  en: {
+    page_title: "Amirali Zare | Web Designer & Game Developer",
+    logo_text: "Amirali Zare",
+    nav_home: "Home", nav_about: "About", nav_skills: "Skills",
+    nav_portfolio: "Portfolio", nav_contact: "Contact",
+    lang_menu_label: "Select Language",
+    hero_eyebrow: "Welcome",
+    hero_name: 'Hi, I\'m <span>Amirali Zare</span>',
+    chip_web: "Web Designer", chip_game: "Game Developer",
+    about_eyebrow: "About Me",
+    about_title: "Where design meets gameplay",
+    about_p1: "I'm Amirali Zare, based in Shiraz, Iran, working across two worlds: web design and game development. Every project I take on has to look great and feel great to use.",
+    about_p2: "From crafting website interfaces to building game mechanics and worlds, I care about the details and aim to deliver something distinctive and professional.",
+    stat1_b: "Web", stat1_span: "Web Design",
+    stat2_b: "Game", stat2_span: "Game Dev",
+    stat3_b: "Shiraz", stat3_span: "Iran",
+    controller_text: "Building new things",
+    skills_eyebrow: "Skills",
+    skills_title: "Two crafts, one vision",
+    skills_sub: "A blend of web design and game development that shape one another.",
+    skill1_title: "Web Design",
+    skill1_desc: "Designing and building modern, fast, fully responsive websites focused on user experience.",
+    skill1_tag1: "HTML / CSS / JS", skill1_tag2: "UI Design", skill1_tag3: "Responsive Design",
+    skill2_title: "Game Development",
+    skill2_desc: "Designing gameplay and building games with a distinct feel, from concept to execution.",
+    skill2_tag1: "Gameplay Design", skill2_tag2: "Game Worlds", skill2_tag3: "Interactive Storytelling",
+    portfolio_eyebrow: "Portfolio",
+    portfolio_title: "Recent Work",
+    portfolio_sub: "Click on a card to play a video introducing the project.",
+    kind_panel: "Admin Panel", kind_edu: "Educational",
+    project1_title: "Erfan Mobile Admin Panel",
+    project1_desc: "Admin panel design and development for the Erfan Mobile brand, focused on data clarity and speed.",
+    project2_title: "Videochi Educational Website",
+    project2_desc: "Design and development of the Videochi educational website for hosting and managing video courses.",
+    project_view: "View Details",
+    quality_auto: "Auto",
+    contact_title: "Let's build something awesome",
+    contact_p: "Get in touch for your next website or game project.",
+    contact_btn_message: "Send Message", contact_btn_insta: "Instagram", contact_btn_tg: "Telegram",
+    footer_brand_p: "Web designer & game developer based in Shiraz, Iran. I build things that look good and work well.",
+    footer_quicklinks_h: "Quick Links", footer_contact_h: "Contact",
+    footer_copyright: "© All rights reserved to Amirali Zare.",
+    footer_madewith_pre: "Made with", footer_madewith_post: "in Shiraz"
+  }
+};
+
+const langNames = { fa: "فارسی", en: "English" };
+const dynamicPhrases = {
+  fa: ["در ایران، شیراز هستم", "طراح وب هستم", "بازی‌ساز هستم"],
+  en: ["I'm based in Shiraz, Iran", "I'm a Web Designer", "I'm a Game Developer"]
+};
+
+let currentLang = localStorage.getItem('site-lang') || 'fa';
+let typeTimer = null;
+let typeGen = 0;
+
+function applyTranslations(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(translations[lang][key] !== undefined) el.textContent = translations[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if(translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+  });
+  document.title = translations[lang].page_title;
+}
+
+function setLanguage(lang){
+  currentLang = lang;
+  localStorage.setItem('site-lang', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  applyTranslations(lang);
+  document.getElementById('langCurrent').textContent = langNames[lang];
+  document.querySelectorAll('.lang-menu li').forEach(li => {
+    li.classList.toggle('active', li.getAttribute('data-lang') === lang);
+  });
+  restartTyping();
+}
+
+/* ================= Header scroll state ================= */
+const header = document.getElementById('siteHeader');
+const navLinksEl = document.getElementById('navLinks');
+function positionMobileNav(){
+  if(navLinksEl.classList.contains('open')){
+    navLinksEl.style.top = header.getBoundingClientRect().bottom + 'px';
+  }
+}
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  positionMobileNav();
+}, { passive: true });
+window.addEventListener('resize', positionMobileNav);
+
+/* ================= Mobile menu (hamburger, opens top-down) ================= */
+const burger = document.getElementById('burgerBtn');
+const navLinks = document.getElementById('navLinks');
+function closeMobileMenu(){
+  navLinks.classList.remove('open');
+  burger.classList.remove('active');
+}
+burger.addEventListener('click', () => {
+  const willOpen = !navLinks.classList.contains('open');
+  if(willOpen){
+    navLinks.style.top = header.getBoundingClientRect().bottom + 'px';
+    navLinks.classList.add('open');
+    burger.classList.add('active');
+  } else {
+    closeMobileMenu();
+  }
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+/* ================= Language dropdown ================= */
+const langSwitch = document.getElementById('langSwitch');
+const langBtn = document.getElementById('langBtn');
+const langMenu = document.getElementById('langMenu');
+
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const isOpen = langSwitch.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+
+langMenu.querySelectorAll('li[data-lang]').forEach(li => {
+  li.addEventListener('click', () => {
+    setLanguage(li.getAttribute('data-lang'));
+    langSwitch.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if(!langSwitch.contains(e.target)) langSwitch.classList.remove('open');
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') langSwitch.classList.remove('open');
+});
+
+/* ================= Typing effect (restart-safe) ================= */
+const el = document.getElementById('dynamic-text');
+
+function restartTyping(){
+  typeGen++;
+  const myGen = typeGen;
+  if(typeTimer) clearTimeout(typeTimer);
+  let phraseIndex = 0, charIndex = 0, deleting = false;
+
+  function typeLoop(){
+    if(myGen !== typeGen) return; // a newer language switch has taken over
+    const phrases = dynamicPhrases[currentLang];
+    const current = phrases[phraseIndex];
+
+    if(!deleting){
+      charIndex++;
+      el.textContent = current.slice(0, charIndex);
+      if(charIndex === current.length){
+        deleting = true;
+        typeTimer = setTimeout(typeLoop, 1600);
+        return;
+      }
+      typeTimer = setTimeout(typeLoop, 55);
+    } else {
+      charIndex--;
+      el.textContent = current.slice(0, charIndex);
+      if(charIndex === 0){
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeTimer = setTimeout(typeLoop, 300);
+        return;
+      }
+      typeTimer = setTimeout(typeLoop, 30);
+    }
+  }
+  typeLoop();
+}
+
+/* ================= Custom portfolio video player ================= */
+/* برای هر پروژه، ویدیو رو با data-video-src روی .project-media ست کن (تو خود HTML بالا). */
+document.querySelectorAll('.project-media').forEach(media => {
+  const thumb = media.querySelector('.project-thumb');
+  const playBtn = media.querySelector('.play-btn');
+  const video = media.querySelector('.video-el');
+  const closeBtn = media.querySelector('.vc-close');
+  const playPauseBtn = media.querySelector('.vc-play');
+  const timeEl = media.querySelector('.vc-time');
+  const progress = media.querySelector('.vc-progress');
+  const progressFill = media.querySelector('.vc-progress-fill');
+  const progressHandle = media.querySelector('.vc-progress-handle');
+  const muteBtn = media.querySelector('.vc-mute');
+  const qualityWrap = media.querySelector('.vc-quality');
+  const qualityBtn = media.querySelector('.vc-quality-btn');
+  const qualityMenu = media.querySelector('.vc-quality-menu');
+  const fsBtn = media.querySelector('.vc-fullscreen');
+
+  // کیفیت‌های موجود رو از data-video-src-* می‌خونه (اگه لینکی نداشته باشن، نمایش داده نمیشن)
+  const qualityOptions = [];
+  Array.from(media.attributes).forEach(attr => {
+    const m = attr.name.match(/^data-video-src-(.+)$/);
+    if(m && attr.value) qualityOptions.push({ label: m[1] + 'p', src: attr.value });
+  });
+  const mainSrc = media.dataset.videoSrc || (qualityOptions[0] && qualityOptions[0].src) || '';
+
+  function buildQualityMenu(){
+    qualityMenu.innerHTML = '';
+    const autoLi = document.createElement('li');
+    autoLi.textContent = (translations[currentLang] && translations[currentLang].quality_auto) || 'خودکار';
+    autoLi.dataset.src = mainSrc;
+    autoLi.classList.add('active');
+    qualityMenu.appendChild(autoLi);
+    qualityOptions.forEach(q => {
+      const li = document.createElement('li');
+      li.textContent = q.label;
+      li.dataset.src = q.src;
+      qualityMenu.appendChild(li);
+    });
+    qualityWrap.style.display = qualityOptions.length ? '' : 'none';
+  }
+  buildQualityMenu();
+
+  function formatTime(t){
+    if(!isFinite(t) || t < 0) return '0:00';
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function openPlayer(){
+    if(!mainSrc) return; // هنوز لینک ویدیو ست نشده
+    if(!video.getAttribute('src')) video.src = mainSrc;
+    media.classList.add('playing');
+    video.play().catch(() => {});
+  }
+  function closePlayer(){
+    media.classList.remove('playing');
+    video.pause();
+  }
+
+  playBtn.addEventListener('click', e => { e.stopPropagation(); openPlayer(); });
+  thumb.addEventListener('click', openPlayer);
+  closeBtn.addEventListener('click', e => { e.stopPropagation(); closePlayer(); });
+
+  playPauseBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if(video.paused) video.play(); else video.pause();
+  });
+  video.addEventListener('play', () => { playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>'; });
+  video.addEventListener('pause', () => { playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; });
+  video.addEventListener('ended', () => { playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; });
+  video.addEventListener('timeupdate', () => {
+    const pct = video.duration ? (video.currentTime / video.duration * 100) : 0;
+    progressFill.style.width = pct + '%';
+    progressHandle.style.left = pct + '%';
+    timeEl.textContent = formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+  });
+  video.addEventListener('loadedmetadata', () => {
+    timeEl.textContent = formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+  });
+
+  function seekFromEvent(clientX){
+    const rect = progress.getBoundingClientRect();
+    let ratio = (clientX - rect.left) / rect.width;
+    ratio = Math.min(1, Math.max(0, ratio));
+    if(video.duration) video.currentTime = ratio * video.duration;
+  }
+  progress.addEventListener('click', e => { e.stopPropagation(); seekFromEvent(e.clientX); });
+
+  muteBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    video.muted = !video.muted;
+    muteBtn.innerHTML = video.muted
+      ? '<i class="fa-solid fa-volume-xmark"></i>'
+      : '<i class="fa-solid fa-volume-high"></i>';
+  });
+
+  qualityBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    document.querySelectorAll('.vc-quality.open').forEach(q => { if(q !== qualityWrap) q.classList.remove('open'); });
+    qualityWrap.classList.toggle('open');
+  });
+  qualityMenu.addEventListener('click', e => {
+    const li = e.target.closest('li');
+    if(!li) return;
+    e.stopPropagation();
+    const wasTime = video.currentTime;
+    const wasPlaying = !video.paused;
+    qualityMenu.querySelectorAll('li').forEach(l => l.classList.remove('active'));
+    li.classList.add('active');
+    video.src = li.dataset.src;
+    video.currentTime = wasTime;
+    if(wasPlaying) video.play();
+    qualityWrap.classList.remove('open');
+  });
+
+  fsBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if(media.requestFullscreen) media.requestFullscreen();
+    else if(video.requestFullscreen) video.requestFullscreen();
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.vc-quality.open').forEach(q => q.classList.remove('open'));
+});
+
+/* ================= Init ================= */
+setLanguage(currentLang);
+</script>
+
+</body>
+</html>
